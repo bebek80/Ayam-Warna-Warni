@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Nosifer&family=Quantico:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Michroma&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geo:ital@0;1&family=Michroma&display=swap');
+
+body {
+  background-color: #0A0F2D;
+  margin: 0;
+  padding: 0;
+  color: #E0F7FA;
+}
+
+header {
+  background-color: #1A237E;
+  height: 2.5cm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 50px;
+  box-shadow: 0 4px 15px rgba(0, 150, 255, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  font-family: 'Michroma', sans-serif;
+}
+
+header h1 {
+  font-size: 35px;
+  font-weight: 700;
+  color: #00E5FF;
+  letter-spacing: 1px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+nav a {
+  color: #80DEEA;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 30px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #00E5FF;
+  text-shadow: 0 0 6px #00E5FF;
+}
+
+.container {
+  text-align: center;
+  padding: 40px 30px;
+  color: white;
+  font-size: 100px;
+}
+
+.container h2 {
+  font-family: "Quantico", sans-serif;
+}
+
+.filter {
+  margin: 40px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  font-size: 1.5rem;
+  margin-bottom: 300px;
+  font-family: 'Michroma', sans-serif;
+}
+
+.filter select {
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 1px solid #222831;
+  background-color: #DFD0B8;
+  color: #222831;
+  font-size: 1.2rem;
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 50px;
+  justify-items: center;
+  padding: 0 50px 100px;
+}
+
+.movie-card {
+  background-color: transparent;
+  width: 320px;
+  height: 500px;
+  perspective: 1200px;
+  font-family: 'Geo', sans-serif;
+}
+
+.movie-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s ease;
+  transform-style: preserve-3d;
+}
+
+.movie-card:hover .movie-card-inner {
+  transform: rotateY(180deg);
+}
+
+.movie-card-front,
+.movie-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  box-shadow: 0 6px 20px rgba(30, 30, 30, 0.2);
+  overflow: hidden;
+}
+
+.movie-card-front {
+  background-color: #1A237E;
+  border: 2px solid #00E5FF;
+}
+
+.movie-card-front img {
+  width: 100%;
+  height: 70%;
+  object-fit: cover;
+  border-bottom: 2px solid #300606;
+}
+
+.movie-card-front h3 {
+  margin: 8px 0 5px;
+  color: #00E5FF;
+  font-size: 1.3rem;
+}
+
+.movie-card-front p {
+  font-size: 1rem;
+  margin: 3px 0;
+  color: #E0F7FA;
+}
+
+.movie-card-back {
+  background-color: #1A237E;
+  color: #E0F7FA;
+  transform: rotateY(180deg);
+  padding: 25px;
+  border: 2px solid #00E5FF;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: justify;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.movie-card-back h3 {
+  color: #00E5FF;
+  text-align: center;
+  margin-bottom: 12px;
+  font-size: 1.4rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 500px;
+  margin: 50px auto;
+  background-color: #1A237E;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(30, 30, 30, 0.2);
+  font-size: 18px;
+  font-family: 'Michroma', sans-serif;
+}
+
+.form label {
+  text-align: left;
+  color: #00E5FF;
+  font-weight: 600;
+}
+
+input, textarea, select {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #00E5FF;
+  background-color: #0A0F2D;
+  color: #E0F7FA;
+  font-size: 1rem;
+  font-family: 'Michroma', sans-serif;
+}
+
+textarea {
+  resize: none;
+  height: 120px;
+}
+
+button {
+  background-color: #00B0FF;
+  color: #0A0F2D;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 700;
+  font-family: 'Michroma', sans-serif;
+}
+
+button:hover {
+  background-color: #00E5FF;
+  box-shadow: 0 0 15px;
+}
