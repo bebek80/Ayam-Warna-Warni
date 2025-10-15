@@ -1,28 +1,33 @@
-import React from "react";
-import { useState } from "react";
+import React, { useState } from "react";
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
 import Home from "./Movie/Home";
 import AddMovie from "./Movie/AddMovie";
+import movieData from "./Movie/MovieData";
 import "./App.css";
 
-function App() {
-  const [page, setPage] = useState("home");
+export default function App() {
+  const [movies, setMovies] = useState(movieData);
+
+  const addMovie = (newMovie) => {
+    setMovies([...movies, newMovie]);
+  };
 
   return (
-    <>
-      <header>
-        <h1>🐥 Movie App</h1>
+    <Router>
+      <header className="navbar">
+        <h1 className="logo">🐥 MovieZone</h1>
         <nav>
-          <a href="#" onClick={() => setPage("home")}>Home</a>
-          <a href="#" onClick={() => setPage("add")}>Add Movie</a>
+          <Link to="/" className="nav-link">Home</Link>
+          <Link to="/add" className="nav-link">Add Movie</Link>
         </nav>
       </header>
 
-      <div className="container">
-        {page === "home" && <Home />}
-        {page === "add" && <AddMovie />}
-      </div>
-    </>
+      <main>
+        <Routes>
+          <Route path="/" element={<Home movies={movies} />} />
+          <Route path="/add" element={<AddMovie addMovie={addMovie} />} />
+        </Routes>
+      </main>
+    </Router>
   );
 }
-
-export default App;

@@ -1,4 +1,4 @@
-const moviesData = [
+const movieData = [
   {
     title: "Agak Laen",
     genre: "Comedy",
@@ -57,4 +57,4 @@ const moviesData = [
   }
 ];
 
-export default moviesData;
+export default movieData;

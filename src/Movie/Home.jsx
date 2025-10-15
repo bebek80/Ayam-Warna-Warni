@@ -1,14 +1,8 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import MovieList from "./MovieList";
-import moviesData from "./MovieData";
 
-export default function Home() {
-  const [movies, setMovies] = useState(moviesData);
+export default function Home({ movies }) {
   const [filter, setFilter] = useState("All");
-
-  useEffect(() => {
-    console.log("Data film diperbarui:", movies);
-  }, [movies]);
 
   const filteredMovies =
     filter === "All" ? movies : movies.filter((m) => m.genre === filter);
