@@ -15,13 +15,8 @@ export default function AddMovie({ addMovie }) {
 
   const handleAdd = (e) => {
     e.preventDefault();
-
-    // Kirim data film baru ke App.jsx
     addMovie(newMovie);
-
-    alert("✅ Film baru berhasil ditambahkan!");
-
-    // Reset form
+    alert("Film baru berhasil ditambahkan!");
     setNewMovie({
       title: "",
       genre: "",
